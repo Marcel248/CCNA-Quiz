@@ -490,6 +490,27 @@ body.sidecollapsed>.face{margin-right:0}
 body[data-view="themeView"] .face-meta,body[data-view="themeView"] .ports,
 body[data-view="progressView"] .face-meta,body[data-view="progressView"] .ports,
 body[data-view="settingsView"] .face-meta,body[data-view="settingsView"] .ports{display:none}
+
+/* Align the workspace with the available viewport width. */
+body>.face,body>.wrap{width:calc(100% - 244px);max-width:none;margin-left:244px;margin-right:0}
+body>.face .face-in,body>.wrap{padding-left:clamp(16px,2.5vw,36px);padding-right:clamp(16px,2.5vw,36px)}
+body>.wrap>section{max-width:1450px;margin-left:auto;margin-right:auto}
+body[data-view="quiz"]>.wrap>section,body[data-view="results"]>.wrap>section,body[data-view="study"]>.wrap>section{max-width:940px}
+body[data-view="quiz"]>.face .face-in,body[data-view="results"]>.face .face-in,body[data-view="study"]>.face .face-in{max-width:1012px}
+@media(min-width:801px){
+ body.sidecollapsed>.face,body.sidecollapsed>.wrap{width:100%;margin-left:0}
+}
+@media(max-width:800px){
+ body>.face,body>.wrap,body.sidecollapsed>.face,body.sidecollapsed>.wrap{width:100%;margin-left:0}
+}
+body[data-session-mode] .sidebar [data-nav="train"],
+body[data-session-mode] .sidebar [data-nav="exam"]{display:none}
+body[data-session-mode="train"] .sidebar [data-nav="train"],
+body[data-session-mode="exam"] .sidebar [data-nav="exam"]{display:flex}
+body[data-session-mode] .topsearch{display:none}
+body[data-session-mode] #configArea .field[aria-label="Mode"]{display:none}
+body[data-session-mode] #configArea .setup{grid-template-columns:1fr}
+
 </style>
 </head>
 <body data-view="home">
@@ -876,6 +897,7 @@ function start(list){
     ans:list.map(function(q){ return q.type==="mcq" ? [] : q.type==="dnd" ? q.dnd.items.map(function(){return -1}) : {shown:false,ok:null}; }),
     order:list.map(function(q){ return q.type==="dnd" ? shuffle(q.dnd.items.map(function(x,i){return i})) : null; })};
   run.mastBefore=masteredList();
+  document.body.dataset.sessionMode=run.exam?"exam":"train";
   disarmSubmit();
   buildPorts(list.length, list.length>60);
   show("quiz"); render();
@@ -1468,6 +1490,13 @@ function iconBox(key,teal){
 function closeMenu(){document.body.classList.remove("menuopen"); $("menuBtn").setAttribute("aria-expanded","false");}
 function setPanel(p){
   panel=p;
+  if(p==="train"||p==="exam") document.body.dataset.sessionMode=p;
+  else delete document.body.dataset.sessionMode;
+  if(p==="train"||p==="exam"){
+    $("pageTitle").textContent=p==="train"?"Entraînement":"Examen blanc";
+    document.querySelector("#configArea .configHeading h2").textContent=p==="train"?"Configurer l’entraînement":"Configurer l’examen";
+    document.querySelector("#configArea .configHeading p").textContent=p==="train"?"Choisissez les sections et le nombre de questions. La correction apparaît après chaque réponse.":"Choisissez les sections et le nombre de questions. La correction apparaît à la fin de l’examen.";
+  }
   
   $("resetConfirm").classList.add("hidden");
   $("resetStatus").textContent="";
@@ -1476,7 +1505,7 @@ function setPanel(p){
   document.querySelectorAll(".sidebar [data-nav]").forEach(function(b){
     b.classList.toggle("active",b.dataset.nav===p);
   });
-  if(document.body.dataset.view==="home") $("pageTitle").textContent=p==="dashboard"?"Tableau de bord":p==="settings"?"Paramètres":"Configuration de session";
+  if(document.body.dataset.view==="home") $("pageTitle").textContent=p==="dashboard"?"Tableau de bord":p==="train"?"Entraînement":p==="exam"?"Examen blanc":"Configuration de session";
   closeMenu();
   if(p==="dashboard") paintDashboard();
 }
@@ -1543,6 +1572,7 @@ function saveSession(score,total){
   sessions=sessions.slice(-500); lsSet(historyKey,JSON.stringify(sessions));
 }
 function shellView(id){
+  if(id!=="quiz" && id!=="home") delete document.body.dataset.sessionMode;
   if(["themeView","progressView","settingsView"].indexOf(id)>=0){
     var key=id==="themeView"?"dashboard":id==="progressView"?"progress":"settings";
     $("pageTitle").textContent=id==="themeView"?($("focusTitle").textContent||"Thème CCNA"):id==="progressView"?"Progression":"Paramètres";
@@ -1553,6 +1583,7 @@ function shellView(id){
     return;
   }
   if(id==="home"){setPanel("dashboard");return}
+  if(id==="results"||id==="study"||id==="themeView"||id==="progressView"||id==="settingsView") delete document.body.dataset.sessionMode;
   $("pageTitle").textContent=id==="quiz"?"Session CCNA":id==="results"?"Résultats de session":"Banque de questions";
   document.querySelectorAll(".sidebar [data-nav]").forEach(function(b){b.classList.remove("active")}); closeMenu();
 }
