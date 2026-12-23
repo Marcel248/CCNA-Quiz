@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Préparation CCNA 200-301</title>
+<title>NetPrep — Préparation CCNA 200-301</title>
 <meta name="description" content="Banque de questions d’entraînement pour la certification Cisco CCNA 200-301, avec modes entraînement et examen.">
 <meta property="og:title" content="Préparation CCNA 200-301">
 <meta property="og:description" content="Questions d’entraînement, schémas et correction détaillée.">
@@ -308,31 +308,143 @@ details.opts .checks{margin-top:12px}
 .sgl .nm small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
 .sgl .btn{padding:7px 12px;font-size:.9rem;flex:none}
 .mast{color:var(--ok);font-weight:600;font-size:.85rem;margin-right:6px}
+
+body[data-view="study"] .ports{display:none}
+body[data-view="study"] .face-meta{margin-top:6px}
+#study h2.st-title{font-size:1.4rem;margin:0}
+#study .st-sub{margin:6px 0 16px;color:var(--muted)}
+.st-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.st-tools select,.st-tools input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.st-tools select{flex:1 1 220px;max-width:100%}
+.st-tools input{flex:2 1 200px}
+#stList{margin-top:0}
+#stMore{margin:14px auto 0;display:block}
+#study .empty{color:var(--muted);padding:24px 0;text-align:center}
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#596b82;--line:#dce4ee;--accent:#2454e6;--accent-ink:#fff;--accent-soft:#e9eeff;--face:#fff;--face-ink:#172033;--face-muted:#64748b;--face-line:#e2e8f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--panel:#111c2d;--ink:#f1f5f9;--muted:#a4b4c9;--line:#29394e;--accent:#83a0ff;--accent-ink:#101d42;--accent-soft:#203357;--face:#111c2d;--face-ink:#f1f5f9;--face-muted:#a4b4c9;--face-line:#29394e}}
+:root[data-theme="dark"]{--bg:#0b1120;--panel:#111c2d;--ink:#f1f5f9;--muted:#a4b4c9;--line:#29394e;--accent:#83a0ff;--accent-ink:#101d42;--accent-soft:#203357;--face:#111c2d;--face-ink:#f1f5f9;--face-muted:#a4b4c9;--face-line:#29394e}
+body{background:var(--bg);font-size:15px}
+.ico{width:20px;height:20px;flex:none;vertical-align:middle}
+.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:#101827;color:#e5edf9;z-index:35;display:flex;flex-direction:column;padding:24px 16px}
+.sidebrand{display:flex;align-items:center;gap:12px;padding:0 8px 30px}
+.brandmark{display:grid;place-items:center;width:38px;height:38px;background:#24334c;color:#64a4ff;border-radius:12px}
+.brandmark .ico{width:26px;height:26px}
+.sidebrand strong,.sidebrand small{display:block}
+.sidebrand strong{font-size:21px;letter-spacing:-.04em}
+.sidebrand small{color:#9eafc5;font-size:11px;letter-spacing:.09em}
+.sidebar nav{display:grid;gap:5px}
+.sidebar button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:transparent;color:#adbbce;border:0;border-radius:10px;padding:11px 12px;font-size:14px;font-weight:550}
+.sidebar button:hover{background:#223047;color:white}
+.sidebar button.active{background:#2454e6;color:white}
+.navcount{margin-left:auto;background:#3b2938;color:#ffb7bd;border-radius:20px;padding:1px 8px;font-size:12px}
+.sidebottom{margin-top:auto;border-top:1px solid #29364a;padding-top:14px}
+body>.face,body>.wrap{margin-left:244px}
+.face{position:sticky;top:0;z-index:20}
+.face-in{max-width:1450px;margin:auto;padding:15px 32px}
+.face-row,.topname,.topactions{display:flex;align-items:center;gap:12px}
+.face-row{justify-content:space-between}
+#pageTitle{font-size:23px;letter-spacing:-.035em;margin:0;font-weight:700}
+.topsearch{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--muted)}
+.topsearch input{border:0;outline:0;background:transparent;width:190px;font-size:14px}
+.tbtn{border-radius:12px;padding:9px 12px}
+.menuBtn{display:none;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px}
+.wrap{max-width:1450px;padding:28px 32px 24px}
+body:not([data-view="home"]) .wrap{max-width:1150px}
+body[data-view="home"] .face-meta,body[data-view="home"] .ports{display:none}
+.dashhero{background:#141f30;color:#f8fafc;border-radius:20px;padding:32px;display:grid;grid-template-columns:1.3fr .85fr;gap:24px;align-items:center;overflow:hidden}
+.heroBadge{display:inline-block;background:#213447;color:#46d6c6;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:650}
+.dashhero h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.045em;margin:14px 0 8px;line-height:1.16}
+.dashhero p{color:#b4c3d7;max-width:58ch;margin:0;line-height:1.65}
+.heroactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.heroSecondary{color:#e5edf9;background:#202e42;border-color:#37475f}
+.topology{border:1px solid #344459;border-radius:16px;background:radial-gradient(ellipse at center,#18354a,#101c2a);display:grid;place-items:center;min-height:150px}
+.topology svg{width:100%;max-width:380px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+.metric,.dashcard,.topic{border:1px solid var(--line);background:var(--panel);border-radius:16px;box-shadow:0 2px 4px #17203308}
+.metric{padding:19px;min-width:0}
+.metricTop{display:flex;justify-content:space-between;align-items:center;gap:5px;color:var(--muted);font-size:13px}
+.iconbox{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--accent-soft);color:var(--accent);flex:none}
+.iconbox.teal{background:#e0f5f0;color:#006b5f}
+.metric strong{display:block;font-size:29px;line-height:1.2;letter-spacing:-.04em;margin-top:12px}
+.dashcard{padding:22px}
+.panelhead,.themeshead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panelhead h2,.themeshead h2{font-size:21px;letter-spacing:-.035em;font-weight:700}
+.panelhead p,.themeshead span{margin:3px 0 0;color:var(--muted);font-size:13px}
+#chart{min-height:130px;margin-top:12px;display:grid;align-items:center}
+#chart svg{width:100%;height:175px}
+.emptyChart{border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);padding:24px}
+.themeshead{margin:24px 0 14px}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.topic{padding:18px;text-align:left;color:var(--ink);cursor:pointer}
+.topic:hover{border-color:var(--accent)}
+.topicTop{display:flex;align-items:center;gap:11px}
+.topicTop strong,.topicTop small{display:block}
+.topicTop small,.topicProgress{color:var(--muted);font-size:13px}
+.topicProgress{display:flex;justify-content:space-between;margin-top:16px}
+.track{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 13px}
+.track i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.topicLink{color:var(--accent);font-weight:650;font-size:14px}
+.configHeading{margin-bottom:20px}
+.configHeading h2{font-size:28px;margin:8px 0;letter-spacing:-.04em}
+.configHeading p{color:var(--muted);margin:0}
+.card{border-radius:16px;padding:22px}
+#configArea .card+.card{margin-top:16px}
+.chips.tbl{gap:8px;border:0;border-radius:0;background:transparent;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.chips.tbl .sec{border:1px solid var(--line)!important;border-radius:9px;padding:9px;background:var(--panel);font-size:13px;gap:7px}
+.chips.tbl .sec.on{background:var(--accent-soft);border-color:var(--accent)!important}
+.chips.tbl .pad{display:none}
+.sec .count{margin-left:auto}
+.grp+.grp{border-top:1px solid var(--line);padding-top:14px}
+.btn,.opt,details.r,.zone{border-radius:11px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#quiz article,#results,#study{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px)}
+.opt{padding:15px;gap:14px}
+.opt .key{border-radius:8px}
+.stem .lead{font-size:clamp(18px,2vw,24px);letter-spacing:-.02em}
+.dock{background:var(--bg);box-shadow:none;clip-path:none;border-top:1px solid var(--line);padding:12px 0}
+body[data-view="home"] .dock{position:static}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.chips.tbl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+ .sidebar{transform:translateX(-100%);transition:transform .18s}
+ body.menuopen .sidebar{transform:translateX(0)}
+ body.menuopen::after{content:"";position:fixed;inset:0;background:#0006;z-index:30}
+ body>.face,body>.wrap{margin-left:0}
+ .menuBtn{display:inline-grid;place-items:center}
+ .face-in{padding:12px 16px}.wrap{padding:18px 16px}
+ .dashhero{grid-template-columns:1fr .65fr;padding:22px;gap:12px}
+ .topsearch input{width:120px}
+}
+@media(max-width:540px){
+ #pageTitle{font-size:18px}.topsearch{display:none}
+ .dashhero{grid-template-columns:1fr}.topology{min-height:0}.topology svg{max-height:120px}
+ .metrics,.themes{gap:9px}.metric,.topic{padding:12px}
+ .themes{grid-template-columns:1fr}.metricTop{font-size:12px}.metric strong{font-size:24px}
+ .chips.tbl{grid-template-columns:1fr}.panelhead,.themeshead{flex-wrap:wrap}
+ .heroactions .btn{flex:1}.dock{gap:7px}
+}
+
+
+.sectionSearch{width:100%;margin-top:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+#secGrid{max-height:440px;overflow:auto;padding-right:5px}
+.configLaunch{margin-top:14px}
+.rangeBtns{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.rangeBtns .btn{padding:5px 10px;font-size:12px;border-radius:7px}
+.rangeBtns .on{background:var(--panel);color:var(--ink);border-color:var(--line)}
 </style>
 </head>
 <body data-view="home">
-<header class="face">
-  <div class="face-in">
-    <div class="face-row">
-      <div class="brand">
-        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><g stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" fill="none"><path d="M16 9v6M16 15l-6 7M16 15l6 7"/></g><g fill="var(--accent-ink)"><circle cx="16" cy="8" r="3"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="23" r="3"/></g></svg>
-        <h1>Préparation CCNA</h1>
-      </div>
-      <button class="tbtn" id="themeBtn" type="button"></button>
-    </div>
-    <div class="ports" id="ports" aria-hidden="true"></div>
-    <div class="face-meta"><span id="progTxt"></span><span id="scoreTxt"></span></div>
-  </div>
-</header>
+<aside class="sidebar" id="sidebar"><div class="sidebrand"><span class="brandmark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v5m0 0-7 4m7-4 7 4"/></svg></span><div><strong>NetPrep</strong><small>CCNA 200-301</small></div></div><nav aria-label="Navigation principale"><button type="button" data-nav="dashboard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tableau de bord</span></button><button type="button" data-nav="bank"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Banque de questions</span></button><button type="button" data-nav="train"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg><span>Entraînement</span></button><button type="button" data-nav="exam"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 10h6M9 14h6"/></svg><span>Examen blanc</span></button><button type="button" data-nav="wrong"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/></svg><span>Mes erreurs</span><b id="navWrong" class="navcount"></b></button><button type="button" data-nav="progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-10m-6 0h6v6"/></svg><span>Progression</span></button></nav><div class="sidebottom"><button type="button" data-nav="settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m9 3 6 0 1 3 3 2 3 1v6l-3 1-3 2-1 3H9l-1-3-3-2-3-1V9l3-1 3-2z"/></svg><span>Paramètres</span></button></div></aside><header class="face"><div class="face-in"><div class="face-row"><div class="topname"><button id="menuBtn" class="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><h1 id="pageTitle">Tableau de bord</h1></div><div class="topactions"><label class="topsearch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="globalSearch" placeholder="Rechercher une question" aria-label="Rechercher une question"></label><button class="tbtn" id="themeBtn" type="button"></button></div></div><div class="ports" id="ports" aria-hidden="true"></div><div class="face-meta"><span id="progTxt"></span><span id="scoreTxt"></span></div></div></header>
 
 <main class="wrap">
   <!-- ACCUEIL -->
   <section id="home" aria-label="Choix des sections">
-    <div class="hero">
-      <h1>Préparation CCNA 200-301</h1>
-      <p>Banque de questions d’entraînement avec schémas et corrections. Choisis les sections, un mode, puis lance une session.</p>
-      <div class="stats"><div><b id="stQ"></b><span>questions</span></div><div><b id="stS"></b><span>sections</span></div><div><b id="stI"></b><span>schémas</span></div></div>
-    </div>
+<div id="dashboard">
+<div class="dashhero"><div><span class="heroBadge">◈ &nbsp; Certification Cisco 200-301</span><h2>Préparation CCNA 200-301</h2><p>Maîtrisez les fondamentaux réseau, le routage IP, les VLAN et la sécurité grâce à des entraînements ciblés et des examens corrigés.</p><div class="heroactions"><button class="btn primary" data-nav="train">▷ &nbsp; Commencer une session</button><button class="btn heroSecondary" data-nav="bank">Explorer les questions</button></div></div><div class="topology" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><g stroke="#36546a" stroke-width="1"><path d="M0 100 160 15 320 100 160 185zM32 83 192 168M64 66 224 151M96 49 256 134M128 32 288 117M32 117 192 32M64 134 224 49M96 151 256 66M128 168 288 83"/></g><g stroke="#31b8cf" stroke-width="2"><path d="m70 95 90-48 90 48-90 49zM160 47v97"/></g><g fill="#225993" stroke="#59a0ff"><path d="m48 91 22-12 22 12-22 12z m0 0v12l22 12v-12z m44 0v12l-22 12v-12z"/><path d="m138 43 22-12 22 12-22 12z m0 0v12l22 12v-12z m44 0v12l-22 12v-12z"/><path d="m138 140 22-12 22 12-22 12z m0 0v12l22 12v-12z m44 0v12l-22 12v-12z"/></g><g fill="#087e88" stroke="#39e1cf"><path d="m228 91 22-12 22 12-22 12z m0 0v12l22 12v-12z m44 0v12l-22 12v-12z"/></g></svg></div></div>
+<div class="metrics" id="metrics"></div>
+<section class="dashcard" id="progressPanel"><div class="panelhead"><div><h2>Progression d’apprentissage</h2><p>Résultats de vos dernières sessions sur cet appareil</p></div></div><div id="chart"></div></section>
+<div class="themeshead"><h2>Thèmes CCNA</h2><span>Domaines de révision</span></div><div class="themes" id="themes"></div>
+</div><div id="configArea" class="hidden"><div class="configHeading"><button class="btn quiet" data-nav="dashboard">← Tableau de bord</button><h2>Configuration de session</h2><p>Sélectionnez vos sections et personnalisez votre session.</p><button type="button" class="btn primary configLaunch" id="quickStart">Lancer la session →</button></div>
     <div class="card suggest hidden" id="suggest"></div>
     <div class="card">
     <div class="sec-head">
@@ -341,7 +453,7 @@ details.opts .checks{margin-top:12px}
       <button class="btn quiet" id="allBtn" type="button" aria-label="Tout sélectionner">Tout</button>
       <button class="btn quiet" id="noneBtn" type="button" aria-label="Tout désélectionner">Aucun</button>
     </div>
-    <div id="secGrid"></div>
+    <input type="search" id="sectionSearch" class="sectionSearch" placeholder="Filtrer les sections…" aria-label="Filtrer les sections"><div id="secGrid"></div>
     </div>
 
     <div class="card">
@@ -378,8 +490,10 @@ details.opts .checks{margin-top:12px}
     <div class="dock">
       <span id="selSummary"></span>
       <button class="btn" id="retryWrongHome" type="button">Refaire mes erreurs</button>
+      <button class="btn" id="studyBtn" type="button">Lire les questions</button>
       <button class="btn primary" id="startBtn" type="button">Commencer le quiz</button>
     </div>
+</div>
   </section>
 
   <!-- QUIZ -->
@@ -410,6 +524,24 @@ details.opts .checks{margin-top:12px}
       <button class="btn" id="homeBtn" type="button">Retour à l’accueil</button>
       <span class="grow"></span>
       <button class="btn primary" id="retryWrongBtn" type="button">Refaire mes erreurs</button>
+    </div>
+  </section>
+
+  <!-- LECTURE -->
+  <section id="study" class="hidden" aria-label="Mode lecture">
+    <h2 class="st-title">Mode lecture</h2>
+    <p class="st-sub" id="stInfo"></p>
+    <div class="st-tools">
+      <select id="stSec" aria-label="Section"></select>
+      <input type="search" id="stSearch" placeholder="Rechercher un mot-clé" aria-label="Rechercher">
+      <button class="btn quiet" id="stToggle" type="button">Tout replier</button>
+    </div>
+    <div class="rev" id="stList"></div>
+    <button class="btn" id="stMore" type="button">Afficher plus</button>
+    <div class="dock">
+      <button class="btn" id="stBack" type="button">Retour</button>
+      <span class="grow"></span>
+      <button class="btn primary" id="stTrain" type="button">S’entraîner sur cette sélection</button>
     </div>
   </section>
 </main>
@@ -480,7 +612,6 @@ function themeLabel(){ $("themeBtn").textContent = isDark() ? "Thème clair" : "
 
 /* ---------- données ---------- */
 var imgCount=0; Q.forEach(function(q){ imgCount += (q.images||[]).length; });
-$("stQ").textContent=Q.length; $("stS").textContent=SECTIONS.length; $("stI").textContent=imgCount;
 var counts={}; Q.forEach(function(q){counts[q.section]=(counts[q.section]||0)+1});
 function shortName(s){ s=s.replace(/^New Questions Part (\d+)$/,"Nouvelles – Partie $1"); return s.replace(/\sQuestions(\s\d)?$/, function(m,x){return x?x:""}); }
 var GROUPS=[["Toutes les sections",["Basic Questions", "Topology Architecture Questions", "Cloud & Virtualization Questions", "CDP & LLDP Questions", "Switch Questions", "VLAN & Trunking Questions", "VLAN & Trunking Questions 2", "STP & VTP Questions", "EtherChannel Questions", "TCP & UDP Questions", "IP Address & Subnetting Questions", "IP Routing Questions", "IP Routing Questions 2", "OSPF Questions", "OSPF Questions 2", "EIGRP Questions", "NAT Questions", "NTP Questions", "Syslog Questions", "HSRP Questions", "Access-list Questions", "AAA Questions", "Security Questions", "Security Questions 2", "DAI Questions", "IPv6 Questions", "DNS Questions", "QoS Questions", "Port Security Questions", "Wireless Questions", "Wireless Questions 2", "SDN Questions", "DNA Center Questions", "Drag Drop Questions", "Drag Drop Questions 2", "Drag Drop Questions 3", "VPN Questions", "DHCP Questions", "Automation Questions", "Miscellaneous Questions"]],["Nouvelles questions",["New Questions Part 5","New Questions Part 6","New Questions Part 7","New Questions Part 8","New Questions Part 9","New Questions Part 10","New Questions Part 11","New Questions Part 12","New Questions Part 13","New Questions Part 14","New Questions Part 15"]]];
@@ -567,7 +698,8 @@ function suggestList(n){
 }
 function focusSection(sc){
   SECTIONS.forEach(function(s){ settings.checked[s]=(s===sc); });
-  saveSettings(); buildGrid(); show("home"); window.scrollTo(0,0);
+  saveSettings(); buildGrid(); show("home"); setPanel("train");
+      if(settings.exam){settings.exam=false;document.querySelector('input[name="mode"][value="train"]').checked=true;refreshAll();} window.scrollTo(0,0);
 }
 function suggestRows(list){
   var ul=el("ul","sgl");
@@ -575,7 +707,8 @@ function suggestRows(list){
     var li=el("li"), nm=el("span","nm",shortName(s)), p=secProgress(s);
     nm.appendChild(el("small",null,counts[s]+" questions"+(p?" · "+Math.round(p/counts[s]*100)+" % réussies":" · pas encore abordée")));
     var b=el("button","btn","Réviser"); b.type="button"; b.addEventListener("click",function(){focusSection(s)});
-    li.appendChild(nm); li.appendChild(b); ul.appendChild(li);
+    var rd=el("button","btn quiet","Lire"); rd.type="button"; rd.addEventListener("click",function(){ SECTIONS.forEach(function(x){ settings.checked[x]=(x===s); }); saveSettings(); buildGrid(); openStudy(s); });
+    li.appendChild(nm); li.appendChild(rd); li.appendChild(b); ul.appendChild(li);
   });
   return ul;
 }
@@ -597,6 +730,7 @@ function refreshAll(){
   $("selSummary").textContent = n===0 ? "Sélectionne au moins une section."
     : (take<n ? take+" questions tirées parmi "+n : n+" question"+(n>1?"s":""));
   $("startBtn").disabled = n===0;
+  if($("quickStart")) $("quickStart").disabled=n===0;
   $("startBtn").textContent = settings.exam ? "Commencer l’examen" : "Commencer l’entraînement";
   $("modeInfo").textContent = settings.exam ? "Tu réponds à toutes les questions, tu peux revenir en arrière, puis tu soumets. Le résultat et la correction s’affichent à la fin."
     : "Tu vois la correction et l’explication juste après avoir validé chaque question.";
@@ -624,9 +758,11 @@ $("noneBtn").addEventListener("click", function(){ SECTIONS.forEach(function(s){
 var run=null;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function show(id){
-  ["home","quiz","results"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});
+  ["home","quiz","results","study"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});
   document.body.setAttribute("data-view",id);
+  shellView(id);
   if(id==="home"){ buildPorts(SECTIONS.length,false); paintHomePorts(); }
+  if(id==="study"){ $("progTxt").textContent="Mode lecture"; $("scoreTxt").textContent=""; }
   window.scrollTo(0,0);
 }
 var LETTER_REF=/\b(both|all|none|neither|any)\b[^.\n]{0,30}\b(above|following)\b|\b(option|answer|choice|statement)s?\s+[A-H]\b|\b[A-H]\s*(,|and|or|&)\s*[A-H]\b|^[A-H]$|\b[A-H]\s*[:)]/im;
@@ -651,6 +787,62 @@ function start(list){
   buildPorts(list.length, list.length>60);
   show("quiz"); render();
 }
+/* ---------- mode lecture ---------- */
+var ST={list:[],shown:0,open:true,PAGE:20};
+function studyPool(){
+  var sec=$("stSec").value, term=$("stSearch").value.trim().toLowerCase();
+  return Q.filter(function(q){
+    if(sec ? q.section!==sec : !settings.checked[q.section]) return false;
+    if(!term) return true;
+    return (q.stem+" "+(q.options||[]).join(" ")+" "+(q.explanation||"")).toLowerCase().indexOf(term)>=0;
+  });
+}
+function studyItem(q,n){
+  var d=el("details","r"); d.open=ST.open;
+  var sm=el("summary"); sm.appendChild(el("b","st",String(n)+"."));
+  var tx=el("span",null,q.stem.split("\n")[0]); sm.appendChild(tx);
+  sm.appendChild(el("em","tagr",shortName(q.section))); sm.lastChild.style.color="var(--muted)";
+  d.appendChild(sm);
+  var body=el("div","body");
+  var a = q.type==="dnd" ? q.dnd.items.map(function(it){return it.z}) : [];
+  reviewBody(q,a,body); d.appendChild(body);
+  return d;
+}
+function studyPaint(reset){
+  var host=$("stList");
+  if(reset){ host.innerHTML=""; ST.list=studyPool(); ST.shown=0; }
+  var end=Math.min(ST.list.length, ST.shown+ST.PAGE);
+  for(var i=ST.shown;i<end;i++) host.appendChild(studyItem(ST.list[i],i+1));
+  ST.shown=end;
+  if(!ST.list.length) host.appendChild(el("p","empty","Aucune question ne correspond."));
+  $("stMore").classList.toggle("hidden", ST.shown>=ST.list.length);
+  $("stMore").textContent="Afficher plus ("+(ST.list.length-ST.shown)+" restantes)";
+  $("stInfo").textContent=ST.list.length+" question"+(ST.list.length>1?"s":"")+" avec leurs réponses. Lis-les d’abord, puis lance l’entraînement ou l’examen.";
+}
+function openStudy(sec){
+  var sel=$("stSec"); sel.innerHTML="";
+  var all=SECTIONS.filter(function(s){return counts[s] && settings.checked[s]});
+  var o=el("option",null,"Toutes les sections sélectionnées ("+all.length+")"); o.value=""; sel.appendChild(o);
+  all.forEach(function(s){ var x=el("option",null,shortName(s)+" ("+counts[s]+")"); x.value=s; sel.appendChild(x); });
+  sel.value = sec && all.indexOf(sec)>=0 ? sec : "";
+  $("stSearch").value=""; ST.open=true; $("stToggle").textContent="Tout replier";
+  show("study"); studyPaint(true);
+}
+$("studyBtn").addEventListener("click", function(){ if(selectedQuestions().length||Q.some(function(q){return settings.checked[q.section]})) openStudy(); });
+$("stSec").addEventListener("change", function(){ studyPaint(true); });
+var stT=null; $("stSearch").addEventListener("input", function(){ clearTimeout(stT); stT=setTimeout(function(){ studyPaint(true); },200); });
+$("stMore").addEventListener("click", function(){ studyPaint(false); });
+$("stToggle").addEventListener("click", function(){
+  ST.open=!ST.open; $("stToggle").textContent=ST.open?"Tout replier":"Tout déplier";
+  Array.prototype.forEach.call($("stList").querySelectorAll("details.r"),function(d){d.open=ST.open});
+});
+$("stBack").addEventListener("click", function(){ buildGrid(); show("home"); });
+$("stTrain").addEventListener("click", function(){
+  var sec=$("stSec").value;
+  if(sec){ SECTIONS.forEach(function(s){ settings.checked[s]=(s===sec); }); saveSettings(); buildGrid(); }
+  $("startBtn").click();
+});
+
 $("startBtn").addEventListener("click", function(){
   var l=selectedQuestions(); if(settings.shuffle) l=shuffle(l);
   if(settings.count>0){
@@ -1039,6 +1231,7 @@ function finish(){
   Array.prototype.forEach.call($("ports").children,function(p){p.classList.remove("cur")});
   disarmSubmit();
   var total=run.list.length, n=run.exam ? total : run.answered, s=run.score, pct=n?Math.round(s/n*100):0;
+  if(!run.saved && n){saveSession(s,n);run.saved=true;}
   $("progTxt").textContent=run.exam ? "Examen soumis" : "Séance terminée";
   $("scoreTxt").textContent=s+" sur "+n;
   var big=$("scoreBig"); big.innerHTML=""; big.appendChild(document.createTextNode(pct+" %"));
@@ -1127,6 +1320,135 @@ $("ports").addEventListener("click", function(ev){
   if(!t || t===this) return;
   go(Array.prototype.indexOf.call(this.children,t));
 });
+
+var historyKey="netprep_sessions_v1", sessions=[];
+try { sessions=JSON.parse(lsGet(historyKey)||"[]"); if(!Array.isArray(sessions)) sessions=[]; } catch(e){sessions=[]}
+var panel="dashboard", days=7;
+$("quickStart").addEventListener("click",function(){$("startBtn").click()});
+$("sectionSearch").addEventListener("input",function(){
+  var term=this.value.toLowerCase().trim();
+  document.querySelectorAll("#secGrid .grp").forEach(function(g){
+    var visible=0;
+    g.querySelectorAll(".sec:not(.pad)").forEach(function(c){
+      var match=c.textContent.toLowerCase().indexOf(term)>=0;
+      c.style.display=match?"":"none";if(match)visible++;
+    });
+    g.style.display=visible?"":"none";
+  });
+});
+function navIcon(key){
+  var n=document.querySelector('[data-nav="'+key+'"] .ico');
+  if(n) return n.cloneNode(true);
+  return document.querySelector('.brandmark .ico').cloneNode(true);
+}
+function iconBox(key,teal){
+  var b=el("span","iconbox"+(teal?" teal":"")); b.appendChild(navIcon(key)); return b;
+}
+function closeMenu(){document.body.classList.remove("menuopen"); $("menuBtn").setAttribute("aria-expanded","false");}
+function setPanel(p){
+  panel=p;
+  $("dashboard").classList.toggle("hidden",p!=="dashboard");
+  $("configArea").classList.toggle("hidden",p==="dashboard");
+  document.querySelectorAll(".sidebar [data-nav]").forEach(function(b){
+    b.classList.toggle("active",b.dataset.nav===p);
+  });
+  if(document.body.dataset.view==="home") $("pageTitle").textContent=p==="dashboard"?"Tableau de bord":p==="settings"?"Paramètres":"Configuration de session";
+  closeMenu();
+  if(p==="dashboard") paintDashboard();
+}
+var topics=[
+ ["Network Fundamentals",/basic|topology|cloud|cdp|lldp|switch|tcp|udp|wireless|etherchannel|stp|vtp|port security/i,"dashboard"],
+ ["Network Access",/vlan|trunk|dai/i,"train"],
+ ["IP Connectivity",/ip address|subnet|routing|ospf|eigrp|hsrp|ipv6/i,"progress"],
+ ["IP Services",/nat |ntp|syslog|dns|qos|dhcp/i,"bank"],
+ ["Security Fundamentals",/access-list|aaa|security|vpn/i,"settings"],
+ ["Automation and Programmability",/sdn|dna center|automation/i,"bank"],
+ ["Questions complémentaires",null,"clipboard"]
+];
+function topicSections(t){
+  return SECTIONS.filter(function(s){
+    var found=topics.findIndex(function(x){return x[1] && x[1].test(s)});
+    return (found<0?topics.length-1:found)===topics.indexOf(t) && counts[s];
+  });
+}
+function paintDashboard(){
+  var wrong=wrongCount(), good=Object.keys(okSet).length, seen=good+wrong;
+  $("navWrong").textContent=wrong; $("navWrong").classList.toggle("hidden",!wrong);
+  var met=$("metrics"); met.innerHTML="";
+  [["Questions disponibles",Q.length.toLocaleString("fr-FR"),"bank",false],
+   ["Sections disponibles",SECTIONS.length,"dashboard",true],
+   ["Taux de réussite",seen?Math.round(good/seen*100)+" %":"—","progress",true],
+   ["Questions à revoir",wrong,"wrong",false]].forEach(function(m){
+    var c=el("div","metric"), top=el("div","metricTop"); top.appendChild(el("span",null,m[0]));
+    top.appendChild(iconBox(m[2],m[3])); c.appendChild(top); c.appendChild(el("strong",null,m[1])); met.appendChild(c);
+  });
+  var host=$("themes"); host.innerHTML="";
+  topics.forEach(function(t,j){
+    var secs=topicSections(t), total=secs.reduce(function(n,s){return n+counts[s]},0);
+    if(!total)return;
+    var done=secs.reduce(function(n,s){return n+secProgress(s)},0), pct=Math.round(done/total*100);
+    var c=el("button","topic"); c.type="button";
+    var top=el("div","topicTop"), text=el("div");
+    top.appendChild(iconBox(t[2],j%2===1)); text.appendChild(el("strong",null,t[0])); text.appendChild(el("small",null,total+" questions")); top.appendChild(text); c.appendChild(top);
+    var pr=el("div","topicProgress"); pr.appendChild(el("span",null,"Questions réussies")); pr.appendChild(el("b",null,pct+" %")); c.appendChild(pr);
+    var track=el("div","track"), fill=el("i"); fill.style.width=pct+"%"; track.appendChild(fill); c.appendChild(track);
+    c.appendChild(el("span","topicLink","Ouvrir le thème →"));
+    c.addEventListener("click",function(){
+      SECTIONS.forEach(function(s){settings.checked[s]=secs.indexOf(s)>=0}); saveSettings(); buildGrid(); show("home"); setPanel("train");
+    }); host.appendChild(c);
+  });
+  paintChart();
+}
+function paintChart(){
+  var host=$("chart"); host.innerHTML="";
+  var rows=sessions.filter(function(s){return s.date>=Date.now()-days*86400000 && s.total>0}).slice(-40);
+  if(!rows.length){host.appendChild(el("div","emptyChart","Aucune session sur cette période. Lancez un quiz pour suivre votre progression."));return;}
+  var ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 640 165"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Scores des dernières sessions");
+  function shape(tag,attrs,txt){var e=document.createElementNS(ns,tag); Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k])}); if(txt)e.textContent=txt; svg.appendChild(e);return e}
+  [0,50,100].forEach(function(p){var y=140-p*1.2; shape("line",{x1:48,x2:622,y1:y,y2:y,stroke:"#94a3b8","stroke-opacity":".35","stroke-dasharray":"4 4"});shape("text",{x:4,y:y+4,fill:"var(--muted)","font-size":11},p+" %")});
+  var pts=rows.map(function(r,i){return [rows.length===1?335:48+i*574/(rows.length-1),140-120*r.score/r.total]});
+  shape("polyline",{points:pts.map(function(p){return p.join(",")}).join(" "),fill:"none",stroke:"var(--accent)","stroke-width":3,"stroke-linejoin":"round"});
+  pts.forEach(function(p,i){shape("circle",{cx:p[0],cy:p[1],r:4,fill:"var(--accent)"});});
+  shape("text",{x:48,y:160,fill:"var(--muted)","font-size":11},"Session 1");
+  if(rows.length>1)shape("text",{x:622,y:160,fill:"var(--muted)","font-size":11,"text-anchor":"end"},"Session "+rows.length);
+  host.appendChild(svg);
+}
+function saveSession(score,total){
+  sessions.push({date:Date.now(),score:score,total:total});
+  sessions=sessions.slice(-500); lsSet(historyKey,JSON.stringify(sessions));
+}
+function shellView(id){
+  if(id==="home"){setPanel("dashboard");return}
+  $("pageTitle").textContent=id==="quiz"?"Session CCNA":id==="results"?"Résultats de session":"Banque de questions";
+  document.querySelectorAll(".sidebar [data-nav]").forEach(function(b){b.classList.remove("active")}); closeMenu();
+}
+document.querySelectorAll("[data-nav]").forEach(function(b){b.addEventListener("click",function(){
+  var dest=b.dataset.nav;
+  if(dest==="dashboard"){show("home");return}
+  if(dest==="progress"){show("home");$("progressPanel").scrollIntoView({block:"start",behavior:"smooth"});return}
+  if(dest==="bank"){show("home"); SECTIONS.forEach(function(s){settings.checked[s]=true});buildGrid();openStudy();return}
+  if(dest==="wrong"){
+    if(wrongCount()){settings.exam=false; start(wrongList())}
+    else {show("home");$("chart").innerHTML=""; var msg=el("div","emptyChart","Aucune erreur à revoir pour le moment."); $("chart").appendChild(msg);$("progressPanel").scrollIntoView({block:"center",behavior:"smooth"})}
+    closeMenu();return;
+  }
+  show("home");setPanel(dest==="settings"?"settings":dest);
+  if(dest==="train"||dest==="exam"){
+    settings.exam=dest==="exam"; var r=document.querySelector('input[name="mode"][value="'+(settings.exam?"exam":"train")+'"]');r.checked=true;refreshAll();
+  }
+  if(dest==="settings") document.querySelector("#configArea details.opts").open=true;
+})});
+$("menuBtn").addEventListener("click",function(){var on=document.body.classList.toggle("menuopen");this.setAttribute("aria-expanded",String(on))});
+document.addEventListener("click",function(e){if(document.body.classList.contains("menuopen")&&!e.target.closest(".sidebar")&&!e.target.closest("#menuBtn"))closeMenu()});
+$("globalSearch").addEventListener("keydown",function(e){
+  if(e.key!=="Enter")return;
+  var term=this.value.trim(); SECTIONS.forEach(function(s){settings.checked[s]=true});buildGrid();openStudy();
+  $("stSearch").value=term;studyPaint(true);this.value="";
+});
+var range=el("div","rangeBtns");
+[7,30].forEach(function(d){var b=el("button","btn quiet"+(d===days?" on":""),d+" jours");b.type="button";b.addEventListener("click",function(){days=d;range.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});paintChart()});range.appendChild(b)});
+document.querySelector("#progressPanel .panelhead").appendChild(range);
 
 buildGrid(); show("home");
 })();
