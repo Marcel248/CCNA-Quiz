@@ -452,10 +452,35 @@ body[data-view="home"] .dock{position:static}
  body.sidecollapsed .sidebar{display:none}
  body.sidecollapsed>.face,body.sidecollapsed>.wrap{margin-left:0}
 }
+
+.sidebar .collapseSide{position:static;width:100%;height:auto;display:flex;gap:12px;background:transparent;border:0;border-radius:10px;padding:11px 12px;font-size:14px;line-height:1.5;color:#adbbce}
+.sidebar .collapseSide::before{content:"‹";display:grid;place-items:center;width:20px;height:20px;font-size:24px;line-height:1}
+.sidebar .collapseSide:hover{background:#223047;color:white}
+.sidebrand{padding-right:8px}
+.sidebar{overflow-y:auto}
+@media(min-width:801px){
+ .expandSide{width:38px;height:38px;flex:none;display:grid;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+ .topname{gap:12px}
+}
+body[data-view="quiz"] .wrap{max-width:1000px}
+body.sidecollapsed>.face .face-in{max-width:1000px}
+body.sidecollapsed>.wrap{margin-left:0;margin-right:auto}
+body.sidecollapsed>.face{margin-right:0}
+@media(max-width:800px){
+ .sidebar .collapseSide{display:flex}
+}
+
+
+#historySettings{margin-top:18px}
+.resetHistory{margin-top:14px;color:var(--bad);border-color:var(--bad)}
+.resetConfirm{margin-top:12px;padding:14px;border-radius:12px;background:var(--bad-soft)}
+.resetConfirm p{margin:0 0 10px}
+.dangerHistory{background:var(--bad);color:var(--panel);border-color:var(--bad)}
+#resetStatus:empty{display:none}
 </style>
 </head>
 <body data-view="home">
-<aside class="sidebar" id="sidebar"><button type="button" id="collapseSide" class="collapseSide" aria-label="Replier le menu" title="Replier le menu">‹</button><div class="sidebrand"><span class="brandmark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v5m0 0-7 4m7-4 7 4"/></svg></span><div><strong>NetPrep</strong><small>CCNA 200-301</small></div></div><nav aria-label="Navigation principale"><button type="button" data-nav="dashboard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tableau de bord</span></button><button type="button" data-nav="bank"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Banque de questions</span></button><button type="button" data-nav="train"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg><span>Entraînement</span></button><button type="button" data-nav="exam"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 10h6M9 14h6"/></svg><span>Examen blanc</span></button><button type="button" data-nav="wrong"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/></svg><span>Mes erreurs</span><b id="navWrong" class="navcount"></b></button><button type="button" data-nav="progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-10m-6 0h6v6"/></svg><span>Progression</span></button></nav><div class="sidebottom"><button type="button" data-nav="settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m9 3 6 0 1 3 3 2 3 1v6l-3 1-3 2-1 3H9l-1-3-3-2-3-1V9l3-1 3-2z"/></svg><span>Paramètres</span></button></div></aside><header class="face"><div class="face-in"><div class="face-row"><div class="topname"><button type="button" id="expandSide" class="expandSide" aria-label="Afficher le menu" title="Afficher le menu">☰</button><button id="menuBtn" class="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><h1 id="pageTitle">Tableau de bord</h1></div><div class="topactions"><label class="topsearch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="globalSearch" placeholder="Rechercher une question" aria-label="Rechercher une question"></label><button class="tbtn" id="themeBtn" type="button"></button></div></div><div class="ports" id="ports" aria-hidden="true"></div><div class="face-meta"><span id="progTxt"></span><span id="scoreTxt"></span></div></div></header>
+<aside class="sidebar" id="sidebar"><div class="sidebrand"><span class="brandmark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v5m0 0-7 4m7-4 7 4"/></svg></span><div><strong>NetPrep</strong><small>CCNA 200-301</small></div></div><nav aria-label="Navigation principale"><button type="button" data-nav="dashboard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tableau de bord</span></button><button type="button" data-nav="bank"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Banque de questions</span></button><button type="button" data-nav="train"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg><span>Entraînement</span></button><button type="button" data-nav="exam"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 10h6M9 14h6"/></svg><span>Examen blanc</span></button><button type="button" data-nav="wrong"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/></svg><span>Mes erreurs</span><b id="navWrong" class="navcount"></b></button><button type="button" data-nav="progress"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-10m-6 0h6v6"/></svg><span>Progression</span></button></nav><div class="sidebottom"><button type="button" id="collapseSide" aria-label="Masquer le menu" class="collapseSide"><span>Masquer le menu</span></button><button type="button" data-nav="settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m9 3 6 0 1 3 3 2 3 1v6l-3 1-3 2-1 3H9l-1-3-3-2-3-1V9l3-1 3-2z"/></svg><span>Paramètres</span></button></div></aside><header class="face"><div class="face-in"><div class="face-row"><div class="topname"><button type="button" id="expandSide" class="expandSide" aria-label="Afficher ou masquer le menu" title="Afficher ou masquer le menu">☰</button><button id="menuBtn" class="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><h1 id="pageTitle">Tableau de bord</h1></div><div class="topactions"><label class="topsearch"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="globalSearch" placeholder="Rechercher une question" aria-label="Rechercher une question"></label><button class="tbtn" id="themeBtn" type="button"></button></div></div><div class="ports" id="ports" aria-hidden="true"></div><div class="face-meta"><span id="progTxt"></span><span id="scoreTxt"></span></div></div></header>
 
 <main class="wrap">
   <!-- ACCUEIL -->
@@ -505,6 +530,17 @@ body[data-view="home"] .dock{position:static}
       </div>
     </details>
     </div>
+    <section id="historySettings" class="card hidden" aria-label="Historique local">
+      <h2>Historique et progression</h2>
+      <p class="modeinfo">Efface les scores, les questions réussies et les erreurs mémorisées sur cet appareil. La banque de questions et tes préférences seront conservées.</p>
+      <button type="button" id="resetHistory" class="btn resetHistory">Réinitialiser mon historique</button>
+      <div id="resetConfirm" class="resetConfirm hidden">
+        <p>Effacer définitivement les statistiques locales ? Cette action est irréversible.</p>
+        <button type="button" id="confirmHistory" class="btn dangerHistory">Oui, tout effacer</button>
+        <button type="button" id="cancelHistory" class="btn">Annuler</button>
+      </div>
+      <p id="resetStatus" role="status" aria-live="polite"></p>
+    </section>
     <div class="errbar hidden" id="errBar"><span id="errTxt"></span><button class="btn quiet" id="resetWrong" type="button">Remettre à zéro</button></div>
     <p class="tip">Raccourcis : touches A à H pour choisir une réponse, Entrée pour continuer. En mode examen, la barre de progression en haut permet de sauter à une question.</p>
 
@@ -1346,6 +1382,20 @@ $("ports").addEventListener("click", function(ev){
 var historyKey="netprep_sessions_v1", sessions=[];
 try { sessions=JSON.parse(lsGet(historyKey)||"[]"); if(!Array.isArray(sessions)) sessions=[]; } catch(e){sessions=[]}
 var panel="dashboard", days=7;
+$("resetHistory").addEventListener("click",function(){
+ $("resetConfirm").classList.remove("hidden");$("resetStatus").textContent="";$("confirmHistory").focus();
+});
+$("cancelHistory").addEventListener("click",function(){
+ $("resetConfirm").classList.add("hidden");$("resetHistory").focus();
+});
+$("confirmHistory").addEventListener("click",function(){
+ wrongSet={};okSet={};sessions=[];
+ saveWrong();saveOk();lsSet(historyKey,JSON.stringify(sessions));
+ buildGrid();paintDashboard();
+ $("resetConfirm").classList.add("hidden");
+ $("resetStatus").textContent="Historique réinitialisé sur cet appareil.";
+ $("resetHistory").focus();
+});
 var preferredCollapsed=lsGet("netprep_sidebar_collapsed")==="1";
 function applySidebar(collapsed){
  document.body.classList.toggle("sidecollapsed",collapsed);
@@ -1356,7 +1406,8 @@ $("collapseSide").addEventListener("click",function(){
  preferredCollapsed=true;lsSet("netprep_sidebar_collapsed","1");applySidebar(true);
 });
 $("expandSide").addEventListener("click",function(){
- preferredCollapsed=false;lsSet("netprep_sidebar_collapsed","0");applySidebar(false);
+ var collapsed=!document.body.classList.contains("sidecollapsed");
+ preferredCollapsed=collapsed;lsSet("netprep_sidebar_collapsed",collapsed?"1":"0");applySidebar(collapsed);
 });
 
 $("quickStart").addEventListener("click",function(){$("startBtn").click()});
@@ -1382,6 +1433,9 @@ function iconBox(key,teal){
 function closeMenu(){document.body.classList.remove("menuopen"); $("menuBtn").setAttribute("aria-expanded","false");}
 function setPanel(p){
   panel=p;
+  $("historySettings").classList.toggle("hidden",p!=="settings");
+  $("resetConfirm").classList.add("hidden");
+  $("resetStatus").textContent="";
   $("dashboard").classList.toggle("hidden",p!=="dashboard");
   $("configArea").classList.toggle("hidden",p==="dashboard");
   document.querySelectorAll(".sidebar [data-nav]").forEach(function(b){
