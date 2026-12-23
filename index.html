@@ -511,6 +511,28 @@ body[data-session-mode] .topsearch{display:none}
 body[data-session-mode] #configArea .field[aria-label="Mode"]{display:none}
 body[data-session-mode] #configArea .setup{grid-template-columns:1fr}
 
+
+/* Select sections with accessible, toggleable cards. */
+#secGrid{max-height:none;overflow:visible;padding-right:0}
+#configArea .chips.tbl{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#configArea .sec{position:relative;min-height:52px;padding:12px 38px 12px 14px;border-radius:12px!important;cursor:pointer;transition:background .15s,border-color .15s}
+#configArea .sec input,#configArea .grp-h input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#configArea .sec::after{content:"+";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px;font-weight:600}
+#configArea .sec.on{background:var(--accent-soft);border-color:var(--accent)!important}
+#configArea .sec.on::after{content:"✓";color:var(--accent)}
+#configArea .sec:focus-within,#configArea .grp-h label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#configArea .grp-h label{position:relative;border-radius:8px;color:var(--accent);font-weight:650}
+#configArea .grp-h label::before{content:"Sélectionner le groupe";font-size:12px;font-weight:500;border:1px solid var(--line);padding:4px 8px;border-radius:8px}
+#configArea .grp-h label:has(input:checked)::before{content:"Désélectionner le groupe"}
+#configArea .grp-h .n{font-size:12px}
+#configArea .sec .name{color:var(--ink)}
+#configArea .sec.on .name{color:var(--accent)}
+#configArea .sec .count{font-size:12px;white-space:nowrap}
+#configArea .sec .count::after{content:" Q"}
+#home #configArea .dock{position:sticky;bottom:0;z-index:12;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 -4px 18px #17203312}
+@media(max-width:1100px){#configArea .chips.tbl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#configArea .chips.tbl{grid-template-columns:1fr}#home #configArea .dock .btn{flex:1 1 auto}#configArea .grp-h{flex-wrap:wrap}}
+
 </style>
 </head>
 <body data-view="home">
@@ -768,7 +790,7 @@ function addGroup(host,title,secs,tbl,full){
   secs.forEach(function(s){
     var l=el("label","sec"), cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!settings.checked[s];
     l.classList.toggle("on",cb.checked);
-    l.appendChild(cb); l.appendChild(el("span","name",full?s:shortName(s))); if(isMastered(s)){ var mk=el("span","mast","✓"); mk.title="Section maîtrisée"; l.appendChild(mk); }
+    cb.setAttribute("aria-label",shortName(s)); l.appendChild(cb); l.appendChild(el("span","name",full?s:shortName(s))); if(isMastered(s)){ var mk=el("span","mast","✓"); mk.title="Section maîtrisée"; l.appendChild(mk); }
     l.appendChild(el("span","count",String(counts[s])));
     cb.addEventListener("change", function(){ settings.checked[s]=cb.checked; l.classList.toggle("on",cb.checked); refreshAll(); });
     chipInputs[s]=cb; chips.appendChild(l);
@@ -840,8 +862,9 @@ function refreshAll(){
   groupRefresh.forEach(function(f){f()});
   saveSettings();
   var n=selectedQuestions().length, take = settings.count>0 ? Math.min(n,settings.count) : n;
+  var selectedCount=SECTIONS.filter(function(s){return settings.checked[s]}).length;
   $("selSummary").textContent = n===0 ? "Sélectionne au moins une section."
-    : (take<n ? take+" questions tirées parmi "+n : n+" question"+(n>1?"s":""));
+    : selectedCount+" section"+(selectedCount>1?"s":"")+" · "+(take<n ? take+" questions sur "+n : n+" questions");
   $("startBtn").disabled = n===0;
   if($("quickStart")) $("quickStart").disabled=n===0;
   $("startBtn").textContent = settings.exam ? "Commencer l’examen" : "Commencer l’entraînement";
